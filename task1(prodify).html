@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prodigy Task 3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #333;
+      color: white;
+      padding: 12px;
+    }
+
+    section {
+      padding: 25px 10px;
+      margin: 0;
+    }
+
+    /* Responsive Box Example */
+    .box {
+      width: 80%;
+      margin: 15px auto;
+      background: lightblue;
+      padding: 15px;
+      border-radius: 6px;
+      font-size: 18px;
+    }
+
+    /* Tablet */
+    @media (max-width: 768px) {
+      .box {
+        background: lightgreen;
+        font-size: 16px;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+      .box {
+        background: lightcoral;
+        font-size: 14px;
+      }
+    }
+
+    /* Quiz Section */
+    .quiz {
+      margin-top: 10px; /* reduced space */
+    }
+
+    .quiz button {
+      margin: 5px;
+      padding: 8px 14px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    /* API Section */
+    .api {
+      margin-top: 10px; /* reduced gap below quiz */
+    }
+
+    .api button {
+      margin-top: 8px;
+      padding: 8px 14px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Task 3</h1>
+  </header>
+
+  <!-- Responsive Design Section -->
+  <section>
+    <h2>Responsive Design Example</h2>
+    <div class="box">
+      Resize the window to see background and text size change.
+    </div>
+  </section>
+
+  <!-- Interactive Quiz Section -->
+  <section class="quiz">
+    <h2>Quiz: What is 2 + 2?</h2>
+    <button onclick="checkAnswer(3)">3</button>
+    <button onclick="checkAnswer(4)">4</button>
+    <button onclick="checkAnswer(5)">5</button>
+    <p id="quizResult"></p>
+  </section>
+
+  <!-- API Fetch Section -->
+  <section class="api">
+    <h2>Random Joke Generator</h2>
+    <button onclick="getJoke()">Get Joke</button>
+    <p id="joke"></p>
+  </section>
+
+  <script>
+    // Quiz Function
+    function checkAnswer(answer) {
+      let result = document.getElementById("quizResult");
+      if (answer === 4) {
+        result.textContent = "✅ Correct!";
+      } else {
+        result.textContent = "❌ Wrong, try again.";
+      }
+    }
+
+    // API Fetch Function
+    async function getJoke() {
+      try {
+        const response = await fetch("https://official-joke-api.appspot.com/random_joke");
+        const data = await response.json();
+        document.getElementById("joke").textContent = data.setup + " - " + data.punchline;
+      } catch (error) {
+        document.getElementById("joke").textContent = "Failed to fetch joke.";
+      }
+    }
+  </script>
+</body>
+</html>
+
+
